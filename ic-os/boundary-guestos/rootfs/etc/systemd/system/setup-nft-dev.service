@@ -1,5 +1,5 @@
 [Unit]
-Description=Set extra rules for testing domains based on nginxdomain.conf
+Description=Set extra rules for testing domains based on domain.conf
 After=bootstrap-ic-node.service
 Before=systemd-networkd.target
 Before=nftables.service
