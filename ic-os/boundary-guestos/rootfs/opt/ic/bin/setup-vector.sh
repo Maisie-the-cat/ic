@@ -3,7 +3,7 @@
 set -euox pipefail
 
 readonly BOOT_CONFIG='/boot/config'
-readonly TMPLT_DIR='/etc/default/'
+readonly TMPLT_FILE='/etc/default/vector'
 readonly RUN_DIR='/run/ic-node/etc/default'
 
 function err() {
@@ -43,7 +43,7 @@ function generate_vector_config() {
 
     # Move active configuration and prepare it (use `|` in the `sed` command
     # because it's not a valid URL character)
-    cp -a "${TMPLT_DIR}/vector" "${RUN_DIR}/vector"
+    cp -a "${TMPLT_FILE}" "${RUN_DIR}/vector"
     sed -i -e "s|{{ELASTICSEARCH_URL}}|${ELASTICSEARCH_URL}|g" "${RUN_DIR}/vector"
 }
 
